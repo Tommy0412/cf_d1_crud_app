@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloudflare D1 CRUD App</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 p-6">
+  <h1 class="text-3xl font-bold mb-4">Cloudflare D1 CRUD App</h1>
+
+  <!-- Message placeholder -->
+  <div id="message" class="mb-4"></div>
+
+  <!-- Form to create new user -->
+  <form id="createForm" class="mb-6 p-4 bg-white shadow-md rounded">
+    <div class="mb-4">
+      <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+      <input type="text" id="name" placeholder="Name" required class="mt-1 p-2 border border-gray-300 rounded w-full" />
+    </div>
+    <div class="mb-4">
+      <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+      <input type="email" id="email" placeholder="Email" required
+        class="mt-1 p-2 border border-gray-300 rounded w-full" />
+    </div>
+    <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Create</button>
+  </form>
+
+  <!-- Form to update user -->
+  <form id="updateForm" class="mb-6 p-4 bg-white shadow-md rounded hidden">
+    <input type="hidden" id="updateId" />
+    <div class="mb-4">
+      <label for="updateName" class="block text-sm font-medium text-gray-700">Name</label>
+      <input type="text" id="updateName" placeholder="Name" required
+        class="mt-1 p-2 border border-gray-300 rounded w-full" />
+    </div>
+    <div class="mb-4">
+      <label for="updateEmail" class="block text-sm font-medium text-gray-700">Email</label>
+      <input type="email" id="updateEmail" placeholder="Email" required
+        class="mt-1 p-2 border border-gray-300 rounded w-full" />
+    </div>
+    <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">Update</button>
+    <button type="button" id="cancelUpdate"
+      class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">Cancel</button>
+  </form>
+
+  <h2 class="text-2xl font-semibold mb-4">Users</h2>
+  <table id="usersTable" class="min-w-full bg-white border border-gray-300 rounded shadow-md">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="px-4 py-2 border-b">ID</th>
+        <th class="px-4 py-2 border-b">Name</th>
+        <th class="px-4 py-2 border-b">Email</th>
+        <th class="px-4 py-2 border-b">Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function initializeApp() {
+      let token = localStorage.getItem('authToken');
+
+      if (!token) {
+        token = prompt('Please enter your authorization token:');
+        if (token) {
+          localStorage.setItem('authToken', token);
+        } else {
+          alert('Token is required to create, update, or delete users.');
+          return;
+        }
+      }
+
+      window.token = token;
+      fetchUsers();
+    }
+
+    async function fetchUsers() {
+      try {
+        const response = await fetch('/read');
+        const users = await response.json();
+        const tableBody = document.querySelector('#usersTable tbody');
+        tableBody.innerHTML = '';
+        users.forEach(user => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+          <td class="px-4 py-2 border-b">${user.id}</td>
+          <td class="px-4 py-2 border-b">${user.name}</td>
+          <td class="px-4 py-2 border-b">${user.email}</td>
+          <td class="px-4 py-2 border-b">
+            <button onclick="editUser(${user.id}, '${user.name}', '${user.email}')" class="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Edit</button>
+            <button onclick="deleteUser(${user.id})" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600">Delete</button>
+          </td>
+        `;
+          tableBody.appendChild(row);
+        });
+      } catch (error) {
+        console.error('Error fetching users:', error);
+      }
+    }
+
+    document.getElementById('createForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const messageDiv = document.getElementById('message');
+
+      try {
+        const response = await fetch('/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${window.token}`
+          },
+          body: JSON.stringify({ name, email })
+        });
+
+        if (response.ok) {
+          messageDiv.innerHTML = '<p class="text-green-500">Record added successfully!</p>';
+          fetchUsers();
+        } else {
+          messageDiv.innerHTML = '<p class="text-red-500">Failed to add record.</p>';
+        }
+      } catch (error) {
+        messageDiv.innerHTML = '<p class="text-red-500">Error: ' + error.message + '</p>';
+      }
+    });
+
+    async function editUser(id, name, email) {
+      document.getElementById('updateId').value = id;
+      document.getElementById('updateName').value = name;
+      document.getElementById('updateEmail').value = email;
+      document.getElementById('updateForm').classList.remove('hidden');
+    }
+
+    document.getElementById('updateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('updateId').value;
+      const name = document.getElementById('updateName').value;
+      const email = document.getElementById('updateEmail').value;
+      const messageDiv = document.getElementById('message');
+
+      try {
+        const response = await fetch('/update', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${window.token}`
+          },
+          body: JSON.stringify({ id, name, email })
+        });
+
+        if (response.ok) {
+          messageDiv.innerHTML = '<p class="text-green-500">Record updated successfully!</p>';
+          document.getElementById('updateForm').classList.add('hidden');
+          fetchUsers();
+        } else {
+          messageDiv.innerHTML = '<p class="text-red-500">Failed to update record.</p>';
+        }
+      } catch (error) {
+        messageDiv.innerHTML = '<p class="text-red-500">Error: ' + error.message + '</p>';
+      }
+    });
+
+    document.getElementById('cancelUpdate').addEventListener('click', () => {
+      document.getElementById('updateForm').classList.add('hidden');
+    });
+
+    async function deleteUser(id) {
+      const messageDiv = document.getElementById('message');
+
+      if (window.confirm('Are you sure you want to delete?')) {
+        try {
+          const response = await fetch(`/delete?id=${id}`, {
+            method: 'DELETE',
+            headers: {
+              'Authorization': `Bearer ${window.token}`
+            }
+          });
+
+          if (response.ok) {
+            messageDiv.innerHTML = '<p class="text-green-500">Record deleted successfully!</p>';
+          } else {
+            messageDiv.innerHTML = '<p class="text-red-500">Failed to delete record.</p>';
+          }
+
+          fetchUsers();
+        } catch (error) {
+          messageDiv.innerHTML = '<p class="text-red-500">Error: ' + error.message + '</p>';
+        }
+      }
+    }
+
+    initializeApp();
+  </script>
+</body>
+
+</html>

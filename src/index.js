@@ -1,0 +1,112 @@
+const HTML_BASE64 = "PCFET0NUWVBFIGh0bWw+DQo8aHRtbCBsYW5nPSJlbiI+DQoNCjxoZWFkPg0KICA8bWV0YSBjaGFyc2V0PSJVVEYtOCI+DQogIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wIj4NCiAgPHRpdGxlPkNsb3VkZmxhcmUgRDEgQ1JVRCBBcHA8L3RpdGxlPg0KICA8bGluayBocmVmPSJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL3RhaWx3aW5kY3NzQF4yLjIvZGlzdC90YWlsd2luZC5taW4uY3NzIiByZWw9InN0eWxlc2hlZXQiPg0KPC9oZWFkPg0KDQo8Ym9keSBjbGFzcz0iYmctZ3JheS0xMDAgcC02Ij4NCiAgPGgxIGNsYXNzPSJ0ZXh0LTN4bCBmb250LWJvbGQgbWItNCI+Q2xvdWRmbGFyZSBEMSBDUlVEIEFwcDwvaDE+DQoNCiAgPCEtLSBNZXNzYWdlIHBsYWNlaG9sZGVyIC0tPg0KICA8ZGl2IGlkPSJtZXNzYWdlIiBjbGFzcz0ibWItNCI+PC9kaXY+DQoNCiAgPCEtLSBGb3JtIHRvIGNyZWF0ZSBuZXcgdXNlciAtLT4NCiAgPGZvcm0gaWQ9ImNyZWF0ZUZvcm0iIGNsYXNzPSJtYi02IHAtNCBiZy13aGl0ZSBzaGFkb3ctbWQgcm91bmRlZCI+DQogICAgPGRpdiBjbGFzcz0ibWItNCI+DQogICAgICA8bGFiZWwgZm9yPSJuYW1lIiBjbGFzcz0iYmxvY2sgdGV4dC1zbSBmb250LW1lZGl1bSB0ZXh0LWdyYXktNzAwIj5OYW1lPC9sYWJlbD4NCiAgICAgIDxpbnB1dCB0eXBlPSJ0ZXh0IiBpZD0ibmFtZSIgcGxhY2Vob2xkZXI9Ik5hbWUiIHJlcXVpcmVkIGNsYXNzPSJtdC0xIHAtMiBib3JkZXIgYm9yZGVyLWdyYXktMzAwIHJvdW5kZWQgdy1mdWxsIiAvPg0KICAgIDwvZGl2Pg0KICAgIDxkaXYgY2xhc3M9Im1iLTQiPg0KICAgICAgPGxhYmVsIGZvcj0iZW1haWwiIGNsYXNzPSJibG9jayB0ZXh0LXNtIGZvbnQtbWVkaXVtIHRleHQtZ3JheS03MDAiPkVtYWlsPC9sYWJlbD4NCiAgICAgIDxpbnB1dCB0eXBlPSJlbWFpbCIgaWQ9ImVtYWlsIiBwbGFjZWhvbGRlcj0iRW1haWwiIHJlcXVpcmVkDQogICAgICAgIGNsYXNzPSJtdC0xIHAtMiBib3JkZXIgYm9yZGVyLWdyYXktMzAwIHJvdW5kZWQgdy1mdWxsIiAvPg0KICAgIDwvZGl2Pg0KICAgIDxidXR0b24gdHlwZT0ic3VibWl0IiBjbGFzcz0icHgtNCBweS0yIGJnLWJsdWUtNTAwIHRleHQtd2hpdGUgcm91bmRlZCBob3ZlcjpiZy1ibHVlLTYwMCI+Q3JlYXRlPC9idXR0b24+DQogIDwvZm9ybT4NCg0KICA8IS0tIEZvcm0gdG8gdXBkYXRlIHVzZXIgLS0+DQogIDxmb3JtIGlkPSJ1cGRhdGVGb3JtIiBjbGFzcz0ibWItNiBwLTQgYmctd2hpdGUgc2hhZG93LW1kIHJvdW5kZWQgaGlkZGVuIj4NCiAgICA8aW5wdXQgdHlwZT0iaGlkZGVuIiBpZD0idXBkYXRlSWQiIC8+DQogICAgPGRpdiBjbGFzcz0ibWItNCI+DQogICAgICA8bGFiZWwgZm9yPSJ1cGRhdGVOYW1lIiBjbGFzcz0iYmxvY2sgdGV4dC1zbSBmb250LW1lZGl1bSB0ZXh0LWdyYXktNzAwIj5OYW1lPC9sYWJlbD4NCiAgICAgIDxpbnB1dCB0eXBlPSJ0ZXh0IiBpZD0idXBkYXRlTmFtZSIgcGxhY2Vob2xkZXI9Ik5hbWUiIHJlcXVpcmVkDQogICAgICAgIGNsYXNzPSJtdC0xIHAtMiBib3JkZXIgYm9yZGVyLWdyYXktMzAwIHJvdW5kZWQgdy1mdWxsIiAvPg0KICAgIDwvZGl2Pg0KICAgIDxkaXYgY2xhc3M9Im1iLTQiPg0KICAgICAgPGxhYmVsIGZvcj0idXBkYXRlRW1haWwiIGNsYXNzPSJibG9jayB0ZXh0LXNtIGZvbnQtbWVkaXVtIHRleHQtZ3JheS03MDAiPkVtYWlsPC9sYWJlbD4NCiAgICAgIDxpbnB1dCB0eXBlPSJlbWFpbCIgaWQ9InVwZGF0ZUVtYWlsIiBwbGFjZWhvbGRlcj0iRW1haWwiIHJlcXVpcmVkDQogICAgICAgIGNsYXNzPSJtdC0xIHAtMiBib3JkZXIgYm9yZGVyLWdyYXktMzAwIHJvdW5kZWQgdy1mdWxsIiAvPg0KICAgIDwvZGl2Pg0KICAgIDxidXR0b24gdHlwZT0ic3VibWl0IiBjbGFzcz0icHgtNCBweS0yIGJnLWdyZWVuLTUwMCB0ZXh0LXdoaXRlIHJvdW5kZWQgaG92ZXI6YmctZ3JlZW4tNjAwIj5VcGRhdGU8L2J1dHRvbj4NCiAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgaWQ9ImNhbmNlbFVwZGF0ZSINCiAgICAgIGNsYXNzPSJweC00IHB5LTIgYmctZ3JheS01MDAgdGV4dC13aGl0ZSByb3VuZGVkIGhvdmVyOmJnLWdyYXktNjAwIj5DYW5jZWw8L2J1dHRvbj4NCiAgPC9mb3JtPg0KDQogIDxoMiBjbGFzcz0idGV4dC0yeGwgZm9udC1zZW1pYm9sZCBtYi00Ij5Vc2VyczwvaDI+DQogIDx0YWJsZSBpZD0idXNlcnNUYWJsZSIgY2xhc3M9Im1pbi13LWZ1bGwgYmctd2hpdGUgYm9yZGVyIGJvcmRlci1ncmF5LTMwMCByb3VuZGVkIHNoYWRvdy1tZCI+DQogICAgPHRoZWFkIGNsYXNzPSJiZy1ncmF5LTIwMCI+DQogICAgICA8dHI+DQogICAgICAgIDx0aCBjbGFzcz0icHgtNCBweS0yIGJvcmRlci1iIj5JRDwvdGg+DQogICAgICAgIDx0aCBjbGFzcz0icHgtNCBweS0yIGJvcmRlci1iIj5OYW1lPC90aD4NCiAgICAgICAgPHRoIGNsYXNzPSJweC00IHB5LTIgYm9yZGVyLWIiPkVtYWlsPC90aD4NCiAgICAgICAgPHRoIGNsYXNzPSJweC00IHB5LTIgYm9yZGVyLWIiPkFjdGlvbnM8L3RoPg0KICAgICAgPC90cj4NCiAgICA8L3RoZWFkPg0KICAgIDx0Ym9keT48L3Rib2R5Pg0KICA8L3RhYmxlPg0KDQogIDxzY3JpcHQ+DQogICAgYXN5bmMgZnVuY3Rpb24gaW5pdGlhbGl6ZUFwcCgpIHsNCiAgICAgIGxldCB0b2tlbiA9IGxvY2FsU3RvcmFnZS5nZXRJdGVtKCdhdXRoVG9rZW4nKTsNCg0KICAgICAgaWYgKCF0b2tlbikgew0KICAgICAgICB0b2tlbiA9IHByb21wdCgnUGxlYXNlIGVudGVyIHlvdXIgYXV0aG9yaXphdGlvbiB0b2tlbjonKTsNCiAgICAgICAgaWYgKHRva2VuKSB7DQogICAgICAgICAgbG9jYWxTdG9yYWdlLnNldEl0ZW0oJ2F1dGhUb2tlbicsIHRva2VuKTsNCiAgICAgICAgfSBlbHNlIHsNCiAgICAgICAgICBhbGVydCgnVG9rZW4gaXMgcmVxdWlyZWQgdG8gY3JlYXRlLCB1cGRhdGUsIG9yIGRlbGV0ZSB1c2Vycy4nKTsNCiAgICAgICAgICByZXR1cm47DQogICAgICAgIH0NCiAgICAgIH0NCg0KICAgICAgd2luZG93LnRva2VuID0gdG9rZW47DQogICAgICBmZXRjaFVzZXJzKCk7DQogICAgfQ0KDQogICAgYXN5bmMgZnVuY3Rpb24gZmV0Y2hVc2VycygpIHsNCiAgICAgIHRyeSB7DQogICAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goJy9yZWFkJyk7DQogICAgICAgIGNvbnN0IHVzZXJzID0gYXdhaXQgcmVzcG9uc2UuanNvbigpOw0KICAgICAgICBjb25zdCB0YWJsZUJvZHkgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcjdXNlcnNUYWJsZSB0Ym9keScpOw0KICAgICAgICB0YWJsZUJvZHkuaW5uZXJIVE1MID0gJyc7DQogICAgICAgIHVzZXJzLmZvckVhY2godXNlciA9PiB7DQogICAgICAgICAgY29uc3Qgcm93ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndHInKTsNCiAgICAgICAgICByb3cuaW5uZXJIVE1MID0gYA0KICAgICAgICAgIDx0ZCBjbGFzcz0icHgtNCBweS0yIGJvcmRlci1iIj4ke3VzZXIuaWR9PC90ZD4NCiAgICAgICAgICA8dGQgY2xhc3M9InB4LTQgcHktMiBib3JkZXItYiI+JHt1c2VyLm5hbWV9PC90ZD4NCiAgICAgICAgICA8dGQgY2xhc3M9InB4LTQgcHktMiBib3JkZXItYiI+JHt1c2VyLmVtYWlsfTwvdGQ+DQogICAgICAgICAgPHRkIGNsYXNzPSJweC00IHB5LTIgYm9yZGVyLWIiPg0KICAgICAgICAgICAgPGJ1dHRvbiBvbmNsaWNrPSJlZGl0VXNlcigke3VzZXIuaWR9LCAnJHt1c2VyLm5hbWV9JywgJyR7dXNlci5lbWFpbH0nKSIgY2xhc3M9InB4LTIgcHktMSBiZy15ZWxsb3ctNTAwIHRleHQtd2hpdGUgcm91bmRlZCBob3ZlcjpiZy15ZWxsb3ctNjAwIj5FZGl0PC9idXR0b24+DQogICAgICAgICAgICA8YnV0dG9uIG9uY2xpY2s9ImRlbGV0ZVVzZXIoJHt1c2VyLmlkfSkiIGNsYXNzPSJweC0yIHB5LTEgYmctcmVkLTUwMCB0ZXh0LXdoaXRlIHJvdW5kZWQgaG92ZXI6YmctcmVkLTYwMCI+RGVsZXRlPC9idXR0b24+DQogICAgICAgICAgPC90ZD4NCiAgICAgICAgYDsNCiAgICAgICAgICB0YWJsZUJvZHkuYXBwZW5kQ2hpbGQocm93KTsNCiAgICAgICAgfSk7DQogICAgICB9IGNhdGNoIChlcnJvcikgew0KICAgICAgICBjb25zb2xlLmVycm9yKCdFcnJvciBmZXRjaGluZyB1c2VyczonLCBlcnJvcik7DQogICAgICB9DQogICAgfQ0KDQogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NyZWF0ZUZvcm0nKS5hZGRFdmVudExpc3RlbmVyKCdzdWJtaXQnLCBhc3luYyAoZSkgPT4gew0KICAgICAgZS5wcmV2ZW50RGVmYXVsdCgpOw0KICAgICAgY29uc3QgbmFtZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCduYW1lJykudmFsdWU7DQogICAgICBjb25zdCBlbWFpbCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdlbWFpbCcpLnZhbHVlOw0KICAgICAgY29uc3QgbWVzc2FnZURpdiA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdtZXNzYWdlJyk7DQoNCiAgICAgIHRyeSB7DQogICAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goJy9jcmVhdGUnLCB7DQogICAgICAgICAgbWV0aG9kOiAnUE9TVCcsDQogICAgICAgICAgaGVhZGVyczogew0KICAgICAgICAgICAgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJywNCiAgICAgICAgICAgICdBdXRob3JpemF0aW9uJzogYEJlYXJlciAke3dpbmRvdy50b2tlbn1gDQogICAgICAgICAgfSwNCiAgICAgICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IG5hbWUsIGVtYWlsIH0pDQogICAgICAgIH0pOw0KDQogICAgICAgIGlmIChyZXNwb25zZS5vaykgew0KICAgICAgICAgIG1lc3NhZ2VEaXYuaW5uZXJIVE1MID0gJzxwIGNsYXNzPSJ0ZXh0LWdyZWVuLTUwMCI+UmVjb3JkIGFkZGVkIHN1Y2Nlc3NmdWxseSE8L3A+JzsNCiAgICAgICAgICBmZXRjaFVzZXJzKCk7DQogICAgICAgIH0gZWxzZSB7DQogICAgICAgICAgbWVzc2FnZURpdi5pbm5lckhUTUwgPSAnPHAgY2xhc3M9InRleHQtcmVkLTUwMCI+RmFpbGVkIHRvIGFkZCByZWNvcmQuPC9wPic7DQogICAgICAgIH0NCiAgICAgIH0gY2F0Y2ggKGVycm9yKSB7DQogICAgICAgIG1lc3NhZ2VEaXYuaW5uZXJIVE1MID0gJzxwIGNsYXNzPSJ0ZXh0LXJlZC01MDAiPkVycm9yOiAnICsgZXJyb3IubWVzc2FnZSArICc8L3A+JzsNCiAgICAgIH0NCiAgICB9KTsNCg0KICAgIGFzeW5jIGZ1bmN0aW9uIGVkaXRVc2VyKGlkLCBuYW1lLCBlbWFpbCkgew0KICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3VwZGF0ZUlkJykudmFsdWUgPSBpZDsNCiAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd1cGRhdGVOYW1lJykudmFsdWUgPSBuYW1lOw0KICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3VwZGF0ZUVtYWlsJykudmFsdWUgPSBlbWFpbDsNCiAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd1cGRhdGVGb3JtJykuY2xhc3NMaXN0LnJlbW92ZSgnaGlkZGVuJyk7DQogICAgfQ0KDQogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3VwZGF0ZUZvcm0nKS5hZGRFdmVudExpc3RlbmVyKCdzdWJtaXQnLCBhc3luYyAoZSkgPT4gew0KICAgICAgZS5wcmV2ZW50RGVmYXVsdCgpOw0KICAgICAgY29uc3QgaWQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndXBkYXRlSWQnKS52YWx1ZTsNCiAgICAgIGNvbnN0IG5hbWUgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndXBkYXRlTmFtZScpLnZhbHVlOw0KICAgICAgY29uc3QgZW1haWwgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndXBkYXRlRW1haWwnKS52YWx1ZTsNCiAgICAgIGNvbnN0IG1lc3NhZ2VEaXYgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbWVzc2FnZScpOw0KDQogICAgICB0cnkgew0KICAgICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKCcvdXBkYXRlJywgew0KICAgICAgICAgIG1ldGhvZDogJ1BVVCcsDQogICAgICAgICAgaGVhZGVyczogew0KICAgICAgICAgICAgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJywNCiAgICAgICAgICAgICdBdXRob3JpemF0aW9uJzogYEJlYXJlciAke3dpbmRvdy50b2tlbn1gDQogICAgICAgICAgfSwNCiAgICAgICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IGlkLCBuYW1lLCBlbWFpbCB9KQ0KICAgICAgICB9KTsNCg0KICAgICAgICBpZiAocmVzcG9uc2Uub2spIHsNCiAgICAgICAgICBtZXNzYWdlRGl2LmlubmVySFRNTCA9ICc8cCBjbGFzcz0idGV4dC1ncmVlbi01MDAiPlJlY29yZCB1cGRhdGVkIHN1Y2Nlc3NmdWxseSE8L3A+JzsNCiAgICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndXBkYXRlRm9ybScpLmNsYXNzTGlzdC5hZGQoJ2hpZGRlbicpOw0KICAgICAgICAgIGZldGNoVXNlcnMoKTsNCiAgICAgICAgfSBlbHNlIHsNCiAgICAgICAgICBtZXNzYWdlRGl2LmlubmVySFRNTCA9ICc8cCBjbGFzcz0idGV4dC1yZWQtNTAwIj5GYWlsZWQgdG8gdXBkYXRlIHJlY29yZC48L3A+JzsNCiAgICAgICAgfQ0KICAgICAgfSBjYXRjaCAoZXJyb3IpIHsNCiAgICAgICAgbWVzc2FnZURpdi5pbm5lckhUTUwgPSAnPHAgY2xhc3M9InRleHQtcmVkLTUwMCI+RXJyb3I6ICcgKyBlcnJvci5tZXNzYWdlICsgJzwvcD4nOw0KICAgICAgfQ0KICAgIH0pOw0KDQogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbmNlbFVwZGF0ZScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgKCkgPT4gew0KICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3VwZGF0ZUZvcm0nKS5jbGFzc0xpc3QuYWRkKCdoaWRkZW4nKTsNCiAgICB9KTsNCg0KICAgIGFzeW5jIGZ1bmN0aW9uIGRlbGV0ZVVzZXIoaWQpIHsNCiAgICAgIGNvbnN0IG1lc3NhZ2VEaXYgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbWVzc2FnZScpOw0KDQogICAgICBpZiAod2luZG93LmNvbmZpcm0oJ0FyZSB5b3Ugc3VyZSB5b3Ugd2FudCB0byBkZWxldGU/JykpIHsNCiAgICAgICAgdHJ5IHsNCiAgICAgICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKGAvZGVsZXRlP2lkPSR7aWR9YCwgew0KICAgICAgICAgICAgbWV0aG9kOiAnREVMRVRFJywNCiAgICAgICAgICAgIGhlYWRlcnM6IHsNCiAgICAgICAgICAgICAgJ0F1dGhvcml6YXRpb24nOiBgQmVhcmVyICR7d2luZG93LnRva2VufWANCiAgICAgICAgICAgIH0NCiAgICAgICAgICB9KTsNCg0KICAgICAgICAgIGlmIChyZXNwb25zZS5vaykgew0KICAgICAgICAgICAgbWVzc2FnZURpdi5pbm5lckhUTUwgPSAnPHAgY2xhc3M9InRleHQtZ3JlZW4tNTAwIj5SZWNvcmQgZGVsZXRlZCBzdWNjZXNzZnVsbHkhPC9wPic7DQogICAgICAgICAgfSBlbHNlIHsNCiAgICAgICAgICAgIG1lc3NhZ2VEaXYuaW5uZXJIVE1MID0gJzxwIGNsYXNzPSJ0ZXh0LXJlZC01MDAiPkZhaWxlZCB0byBkZWxldGUgcmVjb3JkLjwvcD4nOw0KICAgICAgICAgIH0NCg0KICAgICAgICAgIGZldGNoVXNlcnMoKTsNCiAgICAgICAgfSBjYXRjaCAoZXJyb3IpIHsNCiAgICAgICAgICBtZXNzYWdlRGl2LmlubmVySFRNTCA9ICc8cCBjbGFzcz0idGV4dC1yZWQtNTAwIj5FcnJvcjogJyArIGVycm9yLm1lc3NhZ2UgKyAnPC9wPic7DQogICAgICAgIH0NCiAgICAgIH0NCiAgICB9DQoNCiAgICBpbml0aWFsaXplQXBwKCk7DQogIDwvc2NyaXB0Pg0KPC9ib2R5Pg0KDQo8L2h0bWw+";
+
+const HTML = atob(HTML_BASE64);
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: getCORSHeaders() });
+    }
+
+    if (pathname === "/") {
+      return new Response(HTML, { status: 200, headers: { 'Content-Type': 'text/html' } });
+    }
+
+    if (pathname === "/create" && request.method === "POST") {
+      const authCheck = checkAuthorization(request);
+      if (!authCheck.success) return new Response(authCheck.message, { status: 401, headers: getCORSHeaders() });
+      return await createRecord(request, env);
+    }
+
+    if (pathname === "/read") {
+      return await readRecords(env);
+    }
+
+    if (pathname.startsWith("/update") && request.method === "PUT") {
+      const authCheck = checkAuthorization(request);
+      if (!authCheck.success) return new Response(authCheck.message, { status: 401, headers: getCORSHeaders() });
+      return await updateRecord(request, env);
+    }
+
+    if (pathname.startsWith("/delete") && request.method === "DELETE") {
+      const authCheck = checkAuthorization(request);
+      if (!authCheck.success) return new Response(authCheck.message, { status: 401, headers: getCORSHeaders() });
+      return await deleteRecord(url, env);
+    }
+
+    return new Response("Not found", { status: 404, headers: getCORSHeaders() });
+  },
+};
+
+function checkAuthorization(request) {
+  const authorizationHeader = request.headers.get("Authorization");
+
+  const validToken = "Bearer 0000000000"; // Replace with your actual token
+
+  if (!authorizationHeader || authorizationHeader !== validToken) {
+    return {
+      success: false,
+      message: "Unauthorized: Invalid or missing authorization token.",
+    };
+  }
+
+  return { success: true };
+}
+
+function getCORSHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  };
+}
+
+async function createRecord(request, env) {
+  const data = await request.json();
+
+  const checkQuery = `SELECT COUNT(*) AS count FROM users_database WHERE name = ? OR email = ?`;
+  const checkResult = await env.D1_DB.prepare(checkQuery).bind(data.name, data.email).first();
+
+  if (checkResult.count > 0) {
+    return new Response(JSON.stringify({ error: 'Duplicate entry detected' }), { status: 409, headers: getCORSHeaders() });
+  }
+
+  const query = `INSERT INTO users_database (name, email) VALUES (?, ?)`;
+  const result = await env.D1_DB.prepare(query).bind(data.name, data.email).run();
+  return new Response(JSON.stringify(result), { status: 201, headers: getCORSHeaders() });
+}
+
+async function readRecords(env) {
+  try {
+    const query = `SELECT id, name, email FROM users_database`;
+    const { results } = await env.D1_DB.prepare(query).all();
+    return new Response(JSON.stringify(results), { status: 200, headers: getCORSHeaders() });
+  } catch (error) {
+    return new Response(`Error: ${error.message}`, { status: 500, headers: getCORSHeaders() });
+  }
+}
+
+async function updateRecord(request, env) {
+  const data = await request.json();
+
+  const checkQuery = `SELECT COUNT(*) AS count FROM users_database WHERE (name = ? OR email = ?) AND id != ?`;
+  const checkResult = await env.D1_DB.prepare(checkQuery).bind(data.name, data.email, data.id).first();
+
+  if (checkResult.count > 0) {
+    return new Response(JSON.stringify({ error: 'Duplicate entry detected' }), { status: 409, headers: getCORSHeaders() });
+  }
+
+  const query = `UPDATE users_database SET name = ?, email = ? WHERE id = ?`;
+  const result = await env.D1_DB.prepare(query).bind(data.name, data.email, data.id).run();
+  return new Response(JSON.stringify(result), { status: 200, headers: getCORSHeaders() });
+}
+
+async function deleteRecord(url, env) {
+  const id = url.searchParams.get("id");
+  const query = `DELETE FROM users_database WHERE id = ?`;
+  const result = await env.D1_DB.prepare(query).bind(id).run();
+  return new Response(JSON.stringify(result), { status: 200, headers: getCORSHeaders() });
+}

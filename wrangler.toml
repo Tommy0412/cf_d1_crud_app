@@ -1,0 +1,8 @@
+name = "crud-app"
+main = "src/index.js"
+compatibility_date = "2024-09-09"
+
+[[ d1_databases ]]
+binding = "D1_DB"
+database_name = "users_database"
+database_id = ""
